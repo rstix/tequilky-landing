@@ -38,7 +38,10 @@
       "away": "Tequilky Slavia Malé Hoštice",
       "fotbal": "https://www.fotbal.cz/futsal/zapasy/futsal/6bf3ecc2-90e7-4580-944c-83808d1055f0",
       "venue": "SH Spartak Třebíč",
-      "score": null,
+      "score": [
+        5,
+        5
+      ],
       "postponed": false,
       "lz": 1784
     },
@@ -49,7 +52,10 @@
       "away": "TJ Rakovec Kotvrdovice",
       "fotbal": null,
       "venue": "SH Spartak Třebíč",
-      "score": null,
+      "score": [
+        4,
+        0
+      ],
       "postponed": false,
       "lz": 1884
     },
