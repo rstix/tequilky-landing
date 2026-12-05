@@ -94,7 +94,7 @@ skript nic nemění a nehlásí chybu (nejdéle 14 dní po našem prvním zápas
 ochranou Cloudflare a jeho podmínky převzetí obsahu bez souhlasu FAČR zakazují. Odkazy
 „Detail“ u zápasů na fotbal.cz ale vedou dál.
 
-**Kdy.** Workflow se spouští samo každých 30 minut s `--if-due`: skript se podívá do
+**Kdy.** Workflow se spouští samo o sobotách a nedělích každých 30 minut s `--if-due`: skript se podívá do
 `data/season.json` a na web ligy se ptá, jen když některý náš zápas skončil (výkop +
 75 minut, nejdéle den poté) a ještě nemá skóre. Jinak hned skončí. Výsledek je tak na webu
 zhruba do půl hodiny od chvíle, kdy ho liga zveřejní. Navíc běží bez podmínky v neděli
