@@ -12,7 +12,7 @@ on:
   # corrections. Times are UTC (22:00 CET Sunday, then 7:00 and 19:00 CET
   # Monday). Runs with nothing new end without deploying.
   schedule:
-    - cron: "*/30 * * * 0,6"
+    # - cron: "*/30 * * * 0,6"
     - cron: "0 21 * * 0"
     - cron: "0 6 * * 1"
     - cron: "0 18 * * 1"
