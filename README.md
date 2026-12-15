@@ -18,6 +18,7 @@ Je to jedna statická stránka: čisté HTML a CSS, kousek JavaScriptu přímo v
 | `CNAME` | Doména pro GitHub Pages (`futsal-tequilky.cz`). Nemazat |
 | `data/season.json` | Rozpis zápasů sezony s výsledky; z něj se generuje rozpis na webu |
 | `scripts/update_results.py` | Stahuje výsledky a tabulku z 2lz.futsalliga.cz |
+| `scripts/make_schedule.py` | Z rozpisu zápasů vygeneruje časy automatických běhů do `deploy.yml` |
 | `.github/workflows/deploy.yml` | Nasazení webu a pravidelná aktualizace výsledků |
 
 Složky `data/`, `scripts/` a `.github/` ani tohle README se na web nenahrávají.
@@ -94,12 +95,14 @@ skript nic nemění a nehlásí chybu (nejdéle 14 dní po našem prvním zápas
 ochranou Cloudflare a jeho podmínky převzetí obsahu bez souhlasu FAČR zakazují. Odkazy
 „Detail“ u zápasů na fotbal.cz ale vedou dál.
 
-**Kdy.** Workflow se spouští samo o sobotách a nedělích každých 30 minut s `--if-due`: skript se podívá do
-`data/season.json` a na web ligy se ptá, jen když některý náš zápas skončil (výkop +
-75 minut, nejdéle den poté) a ještě nemá skóre. Jinak hned skončí. Výsledek je tak na webu
-zhruba do půl hodiny od chvíle, kdy ho liga zveřejní. Navíc běží bez podmínky v neděli
-ve 22:00 a v pondělí v 7:00 a v 19:00 (středoevropský čas; v `deploy.yml` je to v UTC),
-kvůli tabulce po zápasech ostatních a pozdním opravám.
+**Kdy.** Jen v hrací dny. U každého našeho zápasu, který ještě nemá skóre, se workflow
+spustí 75 minut po výkopu (liga zveřejňuje výsledky hned po zápase) a navíc každý hrací den
+večer ve 20:17 jako záloha. Mimo hrací dny neběží vůbec. Časy jsou napevno v `deploy.yml`
+mezi řádky `BEGIN`/`END`, generuje je `python3 scripts/make_schedule.py` z `data/season.json`.
+**Když se přidá nebo přesune zápas, skript pusť znovu a výsledek commitni**, jinak běh
+proběhne v původní čas. GitHub občas spustí plánovaný běh se zpožděním (i o hodiny); výsledek
+pak naběhne později, ale naběhne. Po sezoně nebo v létě bez commitů GitHub plánované běhy
+po 60 dnech vypne, před novou sezonou je stačí zapnout v záložce Actions.
 
 **Co se stane při běhu.**
 
